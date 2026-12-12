@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import User from "../models/User.ts";
 import { comparePassword, hashPassword } from "../utils/password.util.ts";
 import jwt from 'jsonwebtoken';
+
 export class AuthController {
   constructor() {}
 

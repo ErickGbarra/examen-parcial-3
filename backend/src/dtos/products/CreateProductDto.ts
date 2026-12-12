@@ -1,7 +1,7 @@
 export class CreateProductDTO{
     private constructor(
         private name: string, 
-        private descrition: string, 
+        private description: string, 
         private price: number,
         private stock: number,
         private imageUrl?: string
@@ -41,7 +41,5 @@ export class CreateProductDTO{
 
         return new CreateProductDTO(name, description, price, stock, imageUrl)
     }
-
-    
 
 }
