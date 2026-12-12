@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { Brand} from "../models";
+import { Brand } from "../models";
 
 export class BrandController {
     public async createBrand(req: Request, res: Response) {

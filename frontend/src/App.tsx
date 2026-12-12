@@ -5,6 +5,7 @@ import { Carousel } from './components/organisms/Carousel'
 import { Footer } from './components/organisms/Footer'
 import { Header } from './components/organisms/Header'
 import { ProductContainer } from './features/products/components/ProductContainer'
+import { BrandContainer } from './features/brands/components/BrandContainer'
 import { getProducts } from './features/products/services/products.service'
 import type { ProductsResponse } from './features/products/types'
 
@@ -82,6 +83,30 @@ function App() {
           onPageChange={changePage}
         />
       </main>
+      <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
+        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">Marcas</h1>
+        {isLoading && <Spinner label="Cargando productos…" />}
+        {!isLoading && hasError && (
+          <p role="alert" className="text-red-700">No se pudieron cargar las marcas.</p>
+        )}
+        {!isLoading && !hasError && response && (
+          response.data.length > 0
+            ? (
+              <>
+                <Carousel slides={slides} onSelect={(id) => document.getElementById(`brand-${id}`)?.focus()} />
+                <BrandContainer brands={response.data} />
+              </>
+            )
+            : <p role="status">No hay marcas para mostrar.</p>
+        )}
+
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          isLoading={isLoading}
+          onPageChange={changePage}
+        />
+      </div>
       <Footer />
     </div>
   )
